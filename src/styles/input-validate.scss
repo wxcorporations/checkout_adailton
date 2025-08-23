@@ -1,0 +1,55 @@
+.input-field {
+    .notify-error {
+        font-size: 12px;
+        visibility: hidden;
+    }
+
+    label {
+        font-weight: 300;
+    }
+
+    &.is-invalid {
+        input {
+            background-color: rgb(255, 221, 221) !important;
+            border: 1px solid rgb(255, 146, 146);
+
+            &::placeholder {
+                color: rgb(255, 146, 146);
+            }
+        }
+
+        .notify-error {
+            visibility: visible;
+            color: red;
+        }
+    }
+
+    &.is-valid {
+        input {
+            background-color: rgb(222, 255, 229) !important;
+            border: 1px solid rgb(114, 238, 141);
+
+            &::placeholder {
+                color: rgb(114, 238, 141);
+            }
+        }
+
+        .notify-error {
+            visibility: visible;
+            color: green;
+        }
+    }
+}
+
+
+
+// regra de validação dos inputs o container deve possui a class input-field + uma class de estado
+// ex:  class="input-field is-invalid"  sinalizando que deve exibir o estado de erro
+
+// ex: codigo
+
+    // <div class="input-field mb-3" :class="{'is-invalid': error.email}">
+    //     <label for="checkout-email" class="form-label">E-mail</label>
+    //     <input type="text" class="form-control" id="checkout-email" placeholder="name@example.com">
+    //     <div class="notify-error form-text"></div>
+    // </div>

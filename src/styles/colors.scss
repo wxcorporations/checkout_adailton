@@ -1,0 +1,11 @@
+$caviar: rgb(37, 37, 37);
+$vaporous_gray: rgb(220, 215, 209);
+$anemone: rgb(153, 35, 68);
+$mauvewood: rgb(175, 102, 108);
+$gilded_beige: rgb(195, 170, 148);
+
+
+.btn-primary, .bg-primary {
+    background-color: $anemone !important;
+    border: 1px solid $mauvewood;
+}
