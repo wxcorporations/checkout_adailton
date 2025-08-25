@@ -12,7 +12,7 @@
             <div v-if="error.cep" class="notify-error form-text">{{ error.cep }}</div>
         </div>
 
-        <div v-show="form.showFields">
+        <div v-if="form.showFields">
             <div class="input-field mb-3" :class="{ 'is-invalid': error.address }">
                 <label for="delivery-address" class="form-label">Endereço/Rua</label>
                 <input v-model="state.address" type="text" class="form-control" id="delivery-address"
@@ -29,7 +29,7 @@
 
                 <div class="input-field col-3" :class="{ 'is-invalid': error.number }">
                     <label for="delivery-number" class="form-label">Número</label>
-                    <input ref="inputNumber" v-model="state.number" type="text" class="form-control" id="delivery-number"
+                    <input ref="inputNumberRef" v-model="state.number" type="text" class="form-control" id="delivery-number"
                         placeholder="12a">
                     <div class="notify-error form-text">{{ error.number }}</div>
                 </div>
@@ -53,7 +53,6 @@
                 <label for="delivery-complement" class="form-label">Complemento (Opcional)</label>
                 <input v-model="state.complement" type="text" class="form-control" id="delivery-complement"
                     placeholder="bloco - casa">
-                <div class="notify-error form-text">{{ error.cep }}</div>
             </div>
 
             <button type="button" class="col-12 p-3 mt-4 btn btn-primary">Continuar</button>
@@ -62,7 +61,7 @@
 </template>
 
 <script setup>
-import { defineProps, reactive, ref, onMounted } from 'vue';
+import { defineProps, reactive, ref, useTemplateRef, onMounted, nextTick } from 'vue';
 
 // components
 // -----------------------------------------------------------
@@ -125,15 +124,15 @@ const error = reactive({
 })
 
 const cep = ref('')
-const debounce = ref('')
-const inputNumber = ref('')
+let debounce = ref('')
+const inputNumberRef = ref(null)
 
-const search = async () => {
+const search = async (e) => {
     clearTimeout(debounce);
 
     try {
         debounce = setTimeout(async () => {
-            const result = await Viacep.getApi(Cep.sanitize(cep.value))
+            let result = await Viacep.getApi(Cep.sanitize(cep.value))
 
             if ('erro' in result) {
                 error.cep = 'Cep não encontrado!'
@@ -143,6 +142,11 @@ const search = async () => {
             showField()
             updateForm(result)
 
+            await nextTick()
+
+            inputNumberRef.value.focus()
+            
+            
         }, 1000)
 
     } catch (error) {

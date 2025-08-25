@@ -13,7 +13,8 @@
             <div class="disclamer bg-primary">
                 <div class="container">
                     <div class="d-flex justify-content-center p-3">
-                        <p class="col-4 text-light text-center">Preencha corretamente as informações abaixo <b>Código de
+                        <p class="col-sm-12 col-md-8 col-lg-10 text-light text-center">
+                            Preencha corretamente as informações abaixo <b>Código de
                                 Rastreio e Nota fiscal em até 24 horas Garantia de 30 dias para troca ou devolução.</b>
                         </p>
                     </div>
@@ -49,9 +50,6 @@
 
 <script setup>
 
-import Card from './components/Card.vue';
-import CardTitle from './components/CardTitle.vue';
-import CardResume from './components/CardResume.vue';
 import CardUser from './components/template/CardUser.vue';
 import CardDelivery from './components/template/CardDelivery.vue';
 import CardDeliveryServices from './components/template/CardDeliveryServices.vue';

@@ -7,7 +7,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 // https://vite.dev/config/
 export default defineConfig({
   server: {
-    allowedHosts: ['meudominio.com', '.meudominio.com', 'localhost', '.lhr.life']
+    allowedHosts: ['meudominio.com', '.meudominio.com', 'localhost', '.lhr.life', '.ngrok-free.app']
   },
   plugins: [
     vue(),

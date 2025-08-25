@@ -4,7 +4,7 @@ export default class Viacep {
     static async getApi(cep) {
         try {
             if (!Repository.hasCep(cep)) {
-                const endpoint = `http://viacep.com.br/ws/${cep}/json/`
+                const endpoint = `https://viacep.com.br/ws/${cep}/json/`
                 const response = await fetch(endpoint)
                 const data = await response.json()
 

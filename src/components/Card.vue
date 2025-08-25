@@ -1,6 +1,7 @@
 <template>
   <div class="card p-4">
     <header>
+        <slot name="headerTop"></slot>
         <CardTitle 
           v-bind="$props"
           @teste="($event) => console.log($event)">
@@ -36,4 +37,5 @@ defineProps({
 </script>
 
 <style lang="scss" scoped>
+
 </style>

@@ -1,14 +1,8 @@
 <template>
     <div>
-        <h2 class="fw-bold mb-3">
-            A confirmação do seu pagamento é mais rápida
-        </h2>
+        
 
-        <p class="mb-3">
-            Após clicar em 'Finalizar compra' voce tera 30 minutos para pagar com PIX usando QR Code ou Código que sera
-            exibido. A confirmação é instantânea.
-        </p>
-
+        <span class="d-block my-3">Valor no Pix: R$ 132,40</span>
 
         <div class="card qr-code mb-3">
             <img class="loading-code" src="/qr-code.png" alt="">
@@ -19,7 +13,14 @@
             <input type="email" class="form-control" id="pix-cpf" value="Codigo do pix">
         </div>
 
-        <span class="d-block mt-3">Valor no Pix: R$ 132,40</span>
+        <h2 class="fw-bold mb-3">
+            A confirmação do seu pagamento é mais rápida
+        </h2>
+
+        <p class="mb-3">
+            Após clicar em 'Finalizar compra' voce tera 30 minutos para pagar com PIX usando QR Code ou Código que sera
+            exibido. A confirmação é instantânea.
+        </p>
 
         <button type="button" class="d-flex justify-content-center gap-3 mt-4 col-12 p-3 btn btn-primary">
             <i class="bi bi-coin"></i>
