@@ -56,7 +56,7 @@
             </select>
         </div>
 
-        <transition  leave-to-class="animate__animated animate__fadeIn">
+        <transition leave-to-class="animate__animated animate__fadeIn">
             <button v-if="form.activeBotton" type="button"
                 class="d-flex justify-content-center gap-3 mt-4 col-12 p-3 btn btn-primary">
                 <i class="bi bi-coin"></i>
@@ -68,17 +68,9 @@
 
 <script setup>
 import { isNumberCredCardValid, isCredCardDateValid, isCpfValid, isNameValid, isCvvCardValid } from '@/services/Validate'
-import { defineProps, onMounted, reactive, ref, watch, onUpdated } from 'vue';
+import { defineProps, onMounted, reactive, watch } from 'vue';
 import * as mask from '@/services/Mask'
 
-// components
-// -----------------------------------------------------------
-
-// constantes
-// -----------------------------------------------------------
-const title = "Pagamento"
-const description = 'Escolha uma forma de pagamento.'
-const step = 3
 
 // props
 // -----------------------------------------------------------
@@ -111,9 +103,6 @@ const error = reactive({
     cpf: '',
 })
 
-// get
-// -----------------------------------------------------------
-
 
 // methos
 // -----------------------------------------------------------
@@ -140,16 +129,14 @@ onMounted(() => {
 
 watch(error, (novo) => {
     handleActiveButton()
-}, {deep: true})
+}, { deep: true })
 
 const maskCpf = () => state.cpf = mask.Cpf(state.cpf)
 const maskCredDateValid = () => state.validateCard = mask.CredDateValidate(state.validateCard)
 const maskCredCvv = () => state.cvv = mask.CredCvv(state.cvv)
 const maskCredNumber = () => state.numberCard = mask.CredNumberCard(state.numberCard)
 
-const submitPayment = () => {
-
-}
+const submitPayment = () => { }
 
 </script>
 

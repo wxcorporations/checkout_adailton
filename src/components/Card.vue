@@ -29,7 +29,7 @@ defineProps({
         default: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
     },
     step: {
-        default: '1'
+        default: ''
     }
 })
 

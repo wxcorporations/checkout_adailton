@@ -1,17 +1,20 @@
 <template>
-    <div>
-        
+    <div id="payment-pix">
+        <transition mode="out-in" :duration="1000" enter-active-class="animate__animated animate__fadeIn"
+            leave-active-class="animate__animated animate__fadeOut">
+            <div v-if="load">
+                <div class="card qr-code mb-3">
+                    <img class="loading-code" src="/qr-code.png" alt="">
+                </div>
 
-        <span class="d-block my-3">Valor no Pix: R$ 132,40</span>
+                <div class="mb-3">
+                    <label for="pix-cpf" class="form-label">Código</label>
+                    <input type="text" class="form-control" id="pix-cpf" value="Codigo do pix">
+                </div>
+            </div>
+        </transition>
 
-        <div class="card qr-code mb-3">
-            <img class="loading-code" src="/qr-code.png" alt="">
-        </div>
-
-        <div class="mb-3">
-            <label for="pix-cpf" class="form-label">Código</label>
-            <input type="email" class="form-control" id="pix-cpf" value="Codigo do pix">
-        </div>
+        <span class="fs-4 d-block my-4 text-center">Valor no Pix: R$ 132,40</span>
 
         <h2 class="fw-bold mb-3">
             A confirmação do seu pagamento é mais rápida
@@ -22,7 +25,8 @@
             exibido. A confirmação é instantânea.
         </p>
 
-        <button type="button" class="d-flex justify-content-center gap-3 mt-4 col-12 p-3 btn btn-primary">
+        <button type="button" class="d-flex justify-content-center gap-3 mt-4 col-12 p-3 btn btn-primary"
+            @click="requestPayment">
             <i class="bi bi-coin"></i>
             <span>Finalizar Compra</span>
         </button>
@@ -36,11 +40,7 @@ import { defineProps, ref } from 'vue';
 // components
 // -----------------------------------------------------------
 
-// constantes
-// -----------------------------------------------------------
-const title = "Pagamento"
-const description = 'Escolha uma forma de pagamento.'
-const step = 3
+const load = ref(false)
 
 // props
 // -----------------------------------------------------------
@@ -51,13 +51,12 @@ defineProps({
 })
 
 
-// get
-// -----------------------------------------------------------
-
-
 // methos
 // -----------------------------------------------------------
 
+const requestPayment = () => {
+    load.value = true
+}
 
 </script>
 

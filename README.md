@@ -31,6 +31,43 @@ npm run build
 
 ![alt text](image.png)
 
-![alt text](image-1.png)
+# Todo:
 
-![alt text](image-1.png)
+## card dados pessoais
+
+- nome
+  - validar: requirido
+- email
+  - validar: email valido, requirido
+- cpf
+  - validar: requirido, cpf valido
+- celular
+  - validar: 
+- botao continuar
+
+## Card entrega
+
+- Cep
+  - requirido
+- end
+  - requirido
+- numero
+  - requirido
+- bairro
+  - requirido
+- complemento
+  - opcional
+- btn escolha frete
+  
+## Forma de envio
+
+lista de opções de envio
+  - item
+    - nomo da enpresa
+    - tempo para entrega
+    - valor
+    - imagem
+
+## Pagamento
+
+## Resumo do pedido

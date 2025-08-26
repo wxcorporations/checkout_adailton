@@ -9,40 +9,29 @@
             </div>
         </header>
 
-        <main>
-            <div class="disclamer bg-primary">
-                <div class="container">
-                    <div class="d-flex justify-content-center p-3">
-                        <p class="col-sm-12 col-md-8 col-lg-10 text-light text-center">
-                            Preencha corretamente as informações abaixo <b>Código de
-                                Rastreio e Nota fiscal em até 24 horas Garantia de 30 dias para troca ou devolução.</b>
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="container pt-5">
-                <div class="row gap-3">
-                    <div class="col-lg-4">
-                        <card-user class="mb-3"></card-user>
-                        <card-delivery class="mb-3"></card-delivery>
-                        <card-delivery-services></card-delivery-services>
-                    </div>
-                    <div class="col-lg-4">
-                        <card-payment></card-payment>
-                    </div>
-                    <div class="col-lg-4">c</div>
-                </div>
-            </div>
-        </main>
+        <checkout></checkout>
 
-        <footer>
+        <footer class="bg-dark py-5 ">
             <div class="container">
-                <div class="row gap-3">
-                    <div class="col">a</div>
-                    <div class="col">b</div>
-                    <div class="col">c</div>
+                <div class="row">
+                    <div class="p-3 col-12 col-lg-4">
+                        <p class="text-light mb-2 fw-bold">Endereço</p>
+                        <p class="text-light">Avenida das Nações Unidas, Bairro Várzea de Baixo</p>
+                        <p class="text-light">São Paulo, SP</p>
+                        <p class="text-light">CEP: 04730-090</p>
+                        <p class="text-light">CNPJ: 07.489.498/0001-47</p>
+                    </div>
+                    <div class="p-3 text-center col-12 col-lg-4">
+                        <p class="text-light mb-2 fw-bold">Contato</p>
+                        <p class="text-light">cetaphil@suporte.com</p>
+                    </div>
+                    <div class="p-3 text-center col-12 col-lg-4">
+                        <p class="text-light">logo de compra segura</p>
+                    </div>
                 </div>
-                <div class="row">s</div>
+                <div class="row py-2">
+                    <p class="text-light text-center">lista de formas de pagamento</p>
+                </div>
             </div>
         </footer>
     </div>
@@ -50,10 +39,7 @@
 
 <script setup>
 
-import CardUser from './components/template/CardUser.vue';
-import CardDelivery from './components/template/CardDelivery.vue';
-import CardDeliveryServices from './components/template/CardDeliveryServices.vue';
-import CardPayment from './components/template/CardPayment.vue';
+import Checkout from '@/components/page/Checkout.vue';
 
 </script>
 

@@ -1,25 +1,25 @@
 <template>
     <card :step="step" :title="title" :description="description">
-        <header class="d-flex justify-content-center gap-4 pb-3">
+        <header class="d-flex justify-content-center gap-4 mb-3">
             <div class="d-flex align-items-center gap-2">
-                <input class="form-check-input mt-0" type="radio" name="radioDefault" id="payment-select-pix"
+                <label class="d-flex align-items-center gap-2 form-check-label col p-3" for="payment-select-pix">
+                    <input class="form-check-input mt-0" type="radio" name="radioDefault" id="payment-select-pix"
                     value="pix" v-model="radio.ativo">
-                <label class="d-flex align-items-center gap-2 form-check-label col" for="payment-select-pix">
                     <span class="service-name fw-bold">Pix</span>
                     <img src="/icon-pix.png" alt="" width="15" height="15">
                 </label>
             </div>
             <div class="d-flex align-items-start gap-2">
-                <label class="d-flex align-items-center gap-2 form-check-label col" for="payment-select-card">
+                <label class="d-flex align-items-center gap-2 form-check-label col p-3" for="payment-select-card">
                     <img src="/icon-card.png" alt="" width="18" height="18">
                     <span class="service-name fw-bold">Cré</span>
-                </label>
-                <input class="form-check-input mt-0" type="radio" name="radioDefault" id="payment-select-card"
+                    <input class="form-check-input mt-0" type="radio" name="radioDefault" id="payment-select-card"
                     value="credit" v-model="radio.ativo">
+                </label>
             </div>
         </header>
 
-        <transition mode="out-in" :duration="800" enter-active-class="animate__animated animate__fadeIn"
+        <transition mode="out-in" :duration="300" enter-active-class="animate__animated animate__fadeIn"
             leave-active-class="animate__animated animate__fadeOut">
             <template v-if="radio.ativo === 'credit'">
                 <payment-credit key="1" class="mb-5"></payment-credit>

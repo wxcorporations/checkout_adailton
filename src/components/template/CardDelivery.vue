@@ -87,15 +87,7 @@ defineProps({
     },
 })
 
-
-// [ok] deve manter os campos de endereço oculto
-// [] deve fazer disparar a solicitação dos dados do via cep
-// [] deve armazenar os dados no localstorage
-// [] deve preencer os dados dos campos
-// [] deve exibir os campos ocultos
-
-
-// get
+// states
 // -----------------------------------------------------------
 
 const form = reactive({
@@ -127,6 +119,11 @@ const cep = ref('')
 let debounce = ref('')
 const inputNumberRef = ref(null)
 
+
+// methos
+// -----------------------------------------------------------
+
+
 const search = async (e) => {
     clearTimeout(debounce);
 
@@ -143,10 +140,7 @@ const search = async (e) => {
             updateForm(result)
 
             await nextTick()
-
             inputNumberRef.value.focus()
-            
-            
         }, 1000)
 
     } catch (error) {
@@ -197,10 +191,6 @@ const handleCep = () => {
     error.cep = false
     form.buttonSearchDisabled = false
 }
-
-// methos
-// -----------------------------------------------------------
-
 </script>
 
 <style lang="scss" scoped>

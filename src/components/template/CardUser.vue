@@ -33,9 +33,8 @@
 </template>
 
 <script setup>
-import { defineProps, ref, reactive, onMounted } from 'vue';
-import { isInputRequired, isEmailValid, isNameValid, isCpfValid, isPhoneCelValid } from '@/services/Validate'
-import * as zod from "zod";
+import { defineProps, reactive } from 'vue';
+import { isEmailValid, isNameValid, isCpfValid, isPhoneCelValid } from '@/services/Validate'
 import * as mask from '@/services/Mask'
 
 // components
@@ -57,7 +56,7 @@ defineProps({
 })
 
 
-// get
+// states
 // -----------------------------------------------------------
 
 const error = reactive({
@@ -75,8 +74,6 @@ const state = reactive({
 })
 
 
-
-
 // methos
 // -----------------------------------------------------------
 
@@ -87,7 +84,7 @@ const rule = (validador, stateName, errorName) => {
 
 const rulePhone = () => {
     const value = state.phone.replace(/\D/g, '')
-    
+
     const result = isPhoneCelValid(value)
     error.phone = result.status === 'error' ? result.message : ''
 }
@@ -95,16 +92,12 @@ const rulePhone = () => {
 const maskCpf = () => state.cpf = mask.Cpf(state.cpf)
 const maskPhone = () => state.phone = mask.Phone(state.phone)
 
-
-
 const continuar = () => {
     rule(isNameValid, 'fullName', 'fullName')
     rule(isEmailValid, 'email', 'email')
     rule(isCpfValid, 'cpf', 'cpf')
     rule(isPhoneCelValid, 'phone', 'phone')
 }
-
-
 
 </script>
 

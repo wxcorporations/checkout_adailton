@@ -1,0 +1,113 @@
+<template>
+    <Card :title="title" :description="description" id="purchase">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 input-field mb-3"
+            :class="{ 'is-invalid': error.cupom }">
+            <div class="w-auto">
+                <label for="purchase-cupom" class="form-label">Tem um cupom?</label>
+                <input type="text" class="form-control" id="purchase-cupom" placeholder="Digite o cupom"
+                    v-model="state.cupom" @blur="() => rule(isValidCupom, 'cupom', 'cupom')">
+                <div class="notify-error form-text">{{ error.cupom }}</div>
+            </div>
+
+            <button type="button" class="w-auto mb-1 btn btn-primary" @click="() => { }">Salvar</button>
+        </div>
+
+        <div class="card p-3 mb-4">
+            <div class="d-flex justify-content-between">
+                <span class="purchase-label">Subtotal</span>
+                <span class="fw-bold purchase-value">R$ 100,00</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span class="purchase-label">Frete</span>
+                <span class="fw-bold purchase-value">R$ 17,00</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span class="purchase-label">Descontos</span>
+                <span class="fw-bold purchase-value">-R$ 30,00</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span class="purchase-label">Total</span>
+                <span class="fw-bold purchase-value">R$ 87,00</span>
+            </div>
+        </div>
+
+        <ul class="produtos">
+            <div>
+                <li v-for="(item, index) in listaProduto" :key="`item-${index}`">
+                    <produt-item :id="item" :items="item" />
+                </li>
+            </div>
+        </ul>
+    </Card>
+</template>
+
+<script setup>
+import ProdutItem from '@/components/ProdutItem.vue';
+import { defineProps, ref, reactive, onMounted } from 'vue';
+
+// components
+// -----------------------------------------------------------
+import Card from '../Card.vue';
+
+// constantes
+// -----------------------------------------------------------
+const title = "Resumo do pedido"
+const description = ''
+
+
+// props
+// -----------------------------------------------------------
+defineProps({
+    produts: {
+        default: () => [1, 2, 3]
+    }
+})
+
+
+// get
+// -----------------------------------------------------------
+
+const error = reactive({
+    cupom: '',
+})
+
+const state = reactive({
+    cupom: '',
+})
+
+
+const listaProduto = [
+    {
+        qtd: 1,
+        url: "https://cdn.shopify.com/s/files/1/0935/1865/9868/files/D_NQ_NP_828314-MLB69981824345_062023-O.webp?v=1755194834",
+        name: "Creme para cabelo avanço cabelos molhados.",
+        amount: "R$ 30,00"
+    },
+    {
+        qtd: 3,
+        url: "https://cdn.shopify.com/s/files/1/0935/1865/9868/files/D_NQ_NP_828314-MLB69981824345_062023-O.webp?v=1755194834",
+        name: "Creme para cabelo avanço cabelos molhados.",
+        amount: "R$ 30,00"
+    },
+    {
+        qtd: 2,
+        url: "https://cdn.shopify.com/s/files/1/0935/1865/9868/files/D_NQ_NP_828314-MLB69981824345_062023-O.webp?v=1755194834",
+        name: "Creme para cabelo avanço cabelos molhados.",
+        amount: "R$ 30,00"
+    },
+    {
+        qtd: 12,
+        url: "https://cdn.shopify.com/s/files/1/0935/1865/9868/files/D_NQ_NP_828314-MLB69981824345_062023-O.webp?v=1755194834",
+        name: "Creme para cabelo avanço cabelos molhados.",
+        amount: "R$ 30,00"
+    }
+]
+
+// methos
+// -----------------------------------------------------------
+
+const isValidCupom = () => { }
+
+</script>
+
+<style lang="scss" scoped></style>
