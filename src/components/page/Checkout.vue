@@ -3,27 +3,46 @@
         <div class="disclamer bg-primary">
             <div class="container">
                 <div class="d-flex justify-content-center p-3">
-                    <p class="col-sm-12 col-md-8 col-lg-10 text-light text-center">
-                        Preencha corretamente as informações abaixo <b>Código de
-                            Rastreio e Nota fiscal em até 24 horas Garantia de 30 dias para troca ou devolução.</b>
+                    <p
+                        class="col-sm-12 col-md-8 col-lg-10 text-light text-center"
+                    >
+                        Preencha corretamente as informações abaixo
+                        <b
+                            >Código de Rastreio e Nota fiscal em até 24 horas
+                            Garantia de 30 dias para troca ou devolução.</b
+                        >
                     </p>
                 </div>
             </div>
         </div>
         <div class="container pt-5">
-            <div class="row">
+            <div class="row cards">
                 <div class="col-sm-12 col-md-6 col-lg-4">
-                    <card-user class="mb-3" />
-                    <card-delivery class="mb-3" />
-                    <card-delivery-services :services="listaDelivers" />
+                    <card-user class="mb-3" :onIsvalid="activeCardDelivery" />
+                    <CardDelivery
+                        class="mb-3"
+                        :class="{ block: card.delivery }"
+                        :onIsvalid="activeCardDeliverService"
+                    />
+                    <CardDeliveryServices
+                        class="mb-3"
+                        :class="{ block: card.deliveryService }"
+                        :services="listaDelivers"
+                        :onIsvalid="activeCardPayment"
+                    />
                 </div>
 
                 <div class="col-sm-12 col-md-6 col-lg-4">
-                    <card-payment ></card-payment>
+                    <CardPayment
+                        ref="cardPayment"
+                        class="mb-3"
+                        :class="{ block: card.payment }"
+                        :onIsvalid="(e) => console.log(e)"
+                    />
                 </div>
 
                 <div class="col-sm-12 col-md-6 col-lg-4">
-                    <CardPurchase :produts="[1,2,3]" />
+                    <CardPurchase :produts="[1, 2, 3]" />
                 </div>
             </div>
         </div>
@@ -31,32 +50,61 @@
 </template>
 
 <script setup>
+import { reactive } from "vue";
 
-import CardUser from '@/components/template/CardUser.vue';
-import CardDelivery from '@/components/template/CardDelivery.vue';
-import CardDeliveryServices from '@/components/template/CardDeliveryServices.vue';
-import CardPayment from '@/components/template/CardPayment.vue';
-import CardPurchase from '@/components/template/CardPurchase.vue';
+// components
+// -----------------------------------------------------------
+import CardUser from "@/components/CardUser.vue";
+import CardPayment from "@/components/CardPayment.vue";
+import CardPurchase from "@/components/CardPurchase.vue";
+import CardDelivery from "@/components/CardDelivery.vue";
+import CardDeliveryServices from "@/components/CardDeliveryServices.vue";
 
-
+// states
+// -----------------------------------------------------------
 const listaDelivers = [
     {
-        name: 'Correios PAC - Frete Grátis',
-        time: '4 a 4 dias',
-        amount: 'Grátis'
+        name: "Correios PAC - Frete Grátis",
+        time: "4 a 4 dias",
+        amount: "Grátis",
     },
     {
-        name: 'Jamef',
-        time: '2 dias',
-        amount: 'R$ 17,00'
+        name: "Jamef",
+        time: "2 dias",
+        amount: "R$ 17,00",
     },
-        {
-        name: 'Correios PAC - Frete Grátis',
-        time: '4 a 4 dias',
-        amount: ''
-    }
-]
+    {
+        name: "Braspress",
+        time: "2 dias",
+        amount: "R$ 25,00",
+    },
+];
 
+const card = reactive({
+    user: false,
+    delivery: true,
+    deliveryService: true,
+    payment: true,
+});
+
+const activeCardDelivery = (e) => {
+    card.delivery = e.error;
+};
+
+const activeCardDeliverService = (e) => {
+    card.deliveryService = e.error;
+};
+
+const activeCardPayment = (e) => {
+    card.payment = e.error;
+};
 </script>
 
-<style></style>
+<style lang="scss">
+.cards {
+    .block {
+        filter: grayscale(1) blur(2px);
+        pointer-events: none;
+    }
+}
+</style>

@@ -1,41 +1,41 @@
 <template>
-  <div class="card p-4">
-    <header>
-        <slot name="headerTop"></slot>
-        <CardTitle 
-          v-bind="$props"
-          @teste="($event) => console.log($event)">
-        </CardTitle>
-    </header>
-    <div class="content">
-        <slot></slot>
+    <div class="card p-4">
+        <header>
+            <slot name="headerTop"></slot>
+            <CardTitle
+                v-bind="$props"
+                @teste="($event) => console.log($event)"
+            />
+        </header>
+        <div class="content">
+            <slot></slot>
+        </div>
     </div>
-  </div>
 </template>
 
 <script setup>
+import { defineProps, defineOptions } from "vue";
+import CardTitle from "./CardTitle.vue";
 
-import { defineProps } from 'vue';
-import CardTitle from './CardTitle.vue';
+defineOptions({
+    name: "card",
+});
 
 defineProps({
     edit: {
-        default: false
+        default: false,
     },
     title: {
-        default: 'Sample text'
+        default: "Sample text",
     },
     description: {
-        default: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
+        default:
+            "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
     },
     step: {
-        default: ''
-    }
-})
-
-
+        default: "",
+    },
+});
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

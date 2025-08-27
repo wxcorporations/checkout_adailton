@@ -3,7 +3,11 @@
         <div class="d-flex align-items-center gap-3 py-2 mb-1">
             <span v-if="step" class="card-title-step">{{ step }}</span>
             <h2 class="card-title-text fs-4">{{ title }}</h2>
-            <i v-if="edit" class="icon icon-edit" @click="$emit('teste', $event)"></i>
+            <i
+                v-if="edit"
+                class="icon icon-edit"
+                @click="$emit('teste', $event)"
+            ></i>
         </div>
 
         <p class="card-title-description">{{ description }}</p>
@@ -11,22 +15,20 @@
 </template>
 
 <script setup>
-import { defineProps } from 'vue';
-
+import { defineProps } from "vue";
 
 defineProps({
     edit: {
-        default: false
+        default: false,
     },
     title: {
-        default: 'Sample text'
+        default: "Sample text",
     },
     description: {
-        default: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
+        default:
+            "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
     },
-    step: ''
-})
-
+});
 </script>
 
 <style lang="scss" scoped>
