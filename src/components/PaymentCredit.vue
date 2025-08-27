@@ -2,6 +2,7 @@
     <div>
         <figure class="mb-4">
             <img src="/card.png" alt="" />
+            <span class="number"></span>
         </figure>
 
         <div
@@ -190,7 +191,9 @@ const handlePayment = () => {
 
 <style lang="scss" scoped>
 figure {
+    position: relative;
     border-radius: 8px;
     overflow: hidden;
+    z-index: 0;
 }
 </style>

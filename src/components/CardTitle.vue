@@ -6,16 +6,19 @@
             <i
                 v-if="edit"
                 class="icon icon-edit"
-                @click="$emit('teste', $event)"
+                @click="eventBus.emit('edition', { label })"
             ></i>
         </div>
 
-        <p class="card-title-description">{{ description }}</p>
+        <p v-if="description" class="card-title-description">
+            {{ description }}
+        </p>
     </div>
 </template>
 
 <script setup>
 import { defineProps } from "vue";
+import { useEventBus } from "@/services/EventBus";
 
 defineProps({
     edit: {
@@ -28,7 +31,13 @@ defineProps({
         default:
             "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
     },
+    step: {
+        default: "",
+    },
+    label: "",
 });
+
+const eventBus = useEventBus();
 </script>
 
 <style lang="scss" scoped>

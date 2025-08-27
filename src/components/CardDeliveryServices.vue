@@ -3,7 +3,7 @@
         :step="step"
         :title="title"
         :description="description"
-        :id="`delivery-service-${id}`"
+        :id="`delivery-service`"
     >
         <template v-if="services.length">
             <div

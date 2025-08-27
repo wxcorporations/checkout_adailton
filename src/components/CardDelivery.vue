@@ -1,6 +1,8 @@
 <template>
-    <div style="position: relative">
-        <loading :active="loading" />
+    <CardResume v-if="state.activeResume" :items="dataResume" />
+
+    <div v-else style="position: relative">
+        <Loading :active="loading" />
         <Card
             :step="step"
             :title="title"
@@ -163,6 +165,7 @@ import { defineProps, defineEmits, reactive, ref, nextTick } from "vue";
 // -----------------------------------------------------------
 import Card from "./Card.vue";
 import Loading from "./Loading.vue";
+import CardResume from "./CardResume.vue";
 
 // services
 // -----------------------------------------------------------
@@ -192,6 +195,7 @@ const form = reactive({
 });
 
 const state = reactive({
+    activeResume: false,
     neighborhood: "",
     complement: "",
     cepError: "",

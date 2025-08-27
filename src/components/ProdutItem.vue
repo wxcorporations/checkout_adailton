@@ -1,7 +1,7 @@
 <template>
     <div
         v-if="items"
-        :id="`produt-item-${id}`"
+        :id="`produt-item`"
         class="d-flex gap-3 produt-item item mb-3"
     >
         <div class="produt-item__image p-2">

@@ -1,5 +1,19 @@
 <template>
-    <Card :step="step" :title="title" :description="description" id="checkout">
+    <CardResume
+        :title="title"
+        :description="description"
+        label="card-user"
+        v-if="state.activeResume"
+        :items="dataResume"
+    />
+
+    <Card
+        v-else
+        :step="step"
+        :title="title"
+        :description="description"
+        id="checkout"
+    >
         <div class="input-field mb-3" :class="{ 'is-invalid': error.fullName }">
             <label for="checkout-full-name" class="form-label"
                 >Nome completo</label
@@ -69,7 +83,7 @@
 </template>
 
 <script setup>
-import { defineProps, reactive, defineEmits } from "vue";
+import { defineProps, reactive, defineEmits, computed, onMounted } from "vue";
 import {
     isEmailValid,
     isNameValid,
@@ -77,10 +91,16 @@ import {
     isPhoneCelValid,
 } from "@/services/Validate";
 import * as mask from "@/services/Mask";
+import { useEventBus } from "@/services/EventBus";
 
 // components
 // -----------------------------------------------------------
 import Card from "./Card.vue";
+import CardResume from "./CardResume.vue";
+
+// getters
+// -----------------------------------------------------------
+const dataResume = computed(() => [...Object.values(state)]);
 
 // constantes
 // -----------------------------------------------------------
@@ -90,6 +110,18 @@ const title = "Dados pessoais";
 const step = 1;
 
 const emit = defineEmits(["isvalid"]);
+const eventBus = useEventBus();
+
+const handleEditionCard = () => {
+    eventBus.on(
+        "edition",
+        (e) => e.label === "card-user" && (state.activeResume = false),
+    );
+};
+
+onMounted(() => {
+    handleEditionCard();
+});
 
 // props
 // -----------------------------------------------------------
@@ -110,6 +142,7 @@ const error = reactive({
 });
 
 const state = reactive({
+    activeResume: false,
     fullName: "",
     email: "",
     phone: "",
@@ -147,7 +180,10 @@ const hasErro = () => {
 
 const handleDataUser = () => {
     validateFields();
-    emit("isvalid", Object.assign({ error: hasErro() }, state));
+    const error = hasErro();
+    emit("isvalid", Object.assign({ error }, state));
+
+    !error && (state.activeResume = true);
 };
 </script>
 

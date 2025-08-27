@@ -2,17 +2,19 @@
     <div class="card p-4">
         <header>
             <CardTitle
+                :label="label"
                 :edit="true"
-                @teste="($event) => console.log($event)"
+                :title="title"
+                :description="description"
             ></CardTitle>
         </header>
         <div class="content">
             <div
                 class="card-resume"
                 v-for="(item, index) in items"
-                :key="`${id}-${index}`"
+                :key="`item-${index}`"
             >
-                <p>{{ item }}</p>
+                <p class="fw-bold mb-1">{{ item }}</p>
             </div>
         </div>
         <div>
@@ -26,9 +28,12 @@ import { defineProps } from "vue";
 import CardTitle from "./CardTitle.vue";
 
 defineProps({
+    title: "",
+    description: "",
     items: {
         default: () => [],
     },
+    label: "",
 });
 </script>
 

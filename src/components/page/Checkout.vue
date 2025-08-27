@@ -18,13 +18,17 @@
         <div class="container pt-5">
             <div class="row cards">
                 <div class="col-sm-12 col-md-6 col-lg-4">
+                    <template v-if="isMobile">
+                        <card-purchase class="mb-3" :produts="[1, 2, 3]" />
+                    </template>
+
                     <card-user class="mb-3" :onIsvalid="activeCardDelivery" />
-                    <CardDelivery
+                    <card-delivery
                         class="mb-3"
                         :class="{ block: card.delivery }"
                         :onIsvalid="activeCardDeliverService"
                     />
-                    <CardDeliveryServices
+                    <card-delivery-services
                         class="mb-3"
                         :class="{ block: card.deliveryService }"
                         :services="listaDelivers"
@@ -33,7 +37,7 @@
                 </div>
 
                 <div class="col-sm-12 col-md-6 col-lg-4">
-                    <CardPayment
+                    <card-payment
                         ref="cardPayment"
                         class="mb-3"
                         :class="{ block: card.payment }"
@@ -41,8 +45,8 @@
                     />
                 </div>
 
-                <div class="col-sm-12 col-md-6 col-lg-4">
-                    <CardPurchase :produts="[1, 2, 3]" />
+                <div v-if="!isMobile" class="col-sm-12 col-md-6 col-lg-4">
+                    <card-purchase :produts="[1, 2, 3]" />
                 </div>
             </div>
         </div>
@@ -50,7 +54,7 @@
 </template>
 
 <script setup>
-import { reactive } from "vue";
+import { reactive, computed } from "vue";
 
 // components
 // -----------------------------------------------------------
@@ -59,6 +63,12 @@ import CardPayment from "@/components/CardPayment.vue";
 import CardPurchase from "@/components/CardPurchase.vue";
 import CardDelivery from "@/components/CardDelivery.vue";
 import CardDeliveryServices from "@/components/CardDeliveryServices.vue";
+
+// getters
+// -----------------------------------------------------------
+const isMobile = computed(() => {
+    return document.body.clientWidth < 768;
+});
 
 // states
 // -----------------------------------------------------------
@@ -84,7 +94,7 @@ const card = reactive({
     user: false,
     delivery: true,
     deliveryService: true,
-    payment: true,
+    payment: false,
 });
 
 const activeCardDelivery = (e) => {
