@@ -1,7 +1,6 @@
 <template>
     <CardResume
         :title="title"
-        :description="description"
         label="card-user"
         v-if="state.activeResume"
         :items="dataResume"
@@ -100,7 +99,12 @@ import CardResume from "./CardResume.vue";
 
 // getters
 // -----------------------------------------------------------
-const dataResume = computed(() => [...Object.values(state)]);
+const dataResume = computed(() => [
+    state.fullName,
+    state.email,
+    state.cpf,
+    state.phone,
+]);
 
 // constantes
 // -----------------------------------------------------------

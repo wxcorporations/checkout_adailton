@@ -1,5 +1,5 @@
 <template>
-    <div class="card-title mb-4 pb-1">
+    <div class="card-title mb-2 pb-1">
         <div class="d-flex align-items-center gap-3 py-2 mb-1">
             <span v-if="step" class="card-title-step">{{ step }}</span>
             <h2 class="card-title-text fs-4">{{ title }}</h2>
@@ -25,11 +25,10 @@ defineProps({
         default: false,
     },
     title: {
-        default: "Sample text",
+        default: "",
     },
     description: {
-        default:
-            "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+        default: "",
     },
     step: {
         default: "",

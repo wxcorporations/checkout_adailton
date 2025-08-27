@@ -1,5 +1,10 @@
 <template>
-    <CardResume v-if="state.activeResume" :items="dataResume" />
+    <CardResume
+        v-if="state.activeResume"
+        :title="title"
+        label="card-delivery"
+        :items="dataResume"
+    />
 
     <div v-else style="position: relative">
         <Loading :active="loading" />
@@ -159,7 +164,14 @@
 </template>
 
 <script setup>
-import { defineProps, defineEmits, reactive, ref, nextTick } from "vue";
+import {
+    defineProps,
+    defineEmits,
+    reactive,
+    ref,
+    nextTick,
+    computed,
+} from "vue";
 
 // components
 // -----------------------------------------------------------
@@ -171,6 +183,7 @@ import CardResume from "./CardResume.vue";
 // -----------------------------------------------------------
 import Cep from "@/services/Cep";
 import Viacep from "@/services/Viacep";
+import { useEventBus } from "@/services/EventBus";
 
 // constantes
 // -----------------------------------------------------------
@@ -184,6 +197,13 @@ defineProps({
     edit: {
         default: false,
     },
+});
+
+const eventBus = useEventBus();
+
+eventBus.on("edition", (e) => {
+    console.log(e);
+    e.label === "card-delivery" && (state.activeResume = false);
 });
 
 // states
@@ -221,6 +241,16 @@ const loading = ref(false);
 const inputNumberRef = ref(null);
 
 const emit = defineEmits(["isvalid"]);
+
+// getters
+// -----------------------------------------------------------
+
+const dataResume = computed(() => [
+    `${state.address} N. ${state.number}`,
+    `Compl. ${state.complement}`,
+    `Bairro ${state.neighborhood}`,
+    `Cidade ${state.city} - ${state.uf}`,
+]);
 
 // methos
 // -----------------------------------------------------------
@@ -307,6 +337,7 @@ const handleDataDelivery = async () => {
         return;
     }
     error.number = "";
+    state.activeResume = true;
     emit("isvalid", Object.assign({ error: false }, state));
 };
 </script>
