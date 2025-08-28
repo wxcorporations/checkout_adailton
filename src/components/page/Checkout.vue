@@ -22,27 +22,40 @@
                         <card-purchase class="mb-3" :produts="[1, 2, 3]" />
                     </template>
 
-                    <card-user class="mb-3" :onIsvalid="activeCardDelivery" />
-                    <card-delivery
-                        class="mb-3"
-                        :class="{ block: card.delivery }"
-                        :onIsvalid="activeCardDeliverService"
-                    />
-                    <card-delivery-services
-                        class="mb-3"
-                        :class="{ block: card.deliveryService }"
-                        :services="listaDelivers"
-                        :onIsvalid="activeCardPayment"
-                    />
+                    <div ref="elementCardUser">
+                        <card-user
+                            class="mb-3"
+                            :onIsvalid="activeCardDelivery"
+                        />
+                    </div>
+
+                    <div ref="elementCardDelivery">
+                        <card-delivery
+                            class="mb-3"
+                            :class="{ block: card.delivery }"
+                            :onIsvalid="activeCardDeliverService"
+                        />
+                    </div>
+
+                    <div ref="elementCardDeliveryServices">
+                        <card-delivery-services
+                            class="mb-3"
+                            :class="{ block: card.deliveryService }"
+                            :services="listaDelivers"
+                            :onIsvalid="activeCardPayment"
+                            :load="card.deliveryServiceLoad"
+                        />
+                    </div>
                 </div>
 
                 <div class="col-sm-12 col-md-6 col-lg-4">
-                    <card-payment
-                        ref="cardPayment"
-                        class="mb-3"
-                        :class="{ block: card.payment }"
-                        :onIsvalid="(e) => console.log(e)"
-                    />
+                    <div ref="elementCardPayment">
+                        <card-payment
+                            class="mb-3"
+                            :class="{ block: card.payment }"
+                            :onIsvalid="(e) => console.log(e)"
+                        />
+                    </div>
                 </div>
 
                 <div v-if="!isMobile" class="col-sm-12 col-md-6 col-lg-4">
@@ -54,7 +67,7 @@
 </template>
 
 <script setup>
-import { reactive, computed } from "vue";
+import { reactive, computed, ref, nextTick, defineOptions } from "vue";
 
 // components
 // -----------------------------------------------------------
@@ -72,48 +85,78 @@ const isMobile = computed(() => {
 
 // states
 // -----------------------------------------------------------
-const listaDelivers = [
-    {
-        name: "Correios PAC - Frete Grátis",
-        time: "4 a 4 dias",
-        amount: "Grátis",
-    },
-    {
-        name: "Jamef",
-        time: "2 dias",
-        amount: "R$ 17,00",
-    },
-    {
-        name: "Braspress",
-        time: "2 dias",
-        amount: "R$ 25,00",
-    },
-];
+const listaDelivers = ref([]);
+
+const elementCardUser = ref(null);
+const elementCardPayment = ref(null);
+const elementCardDelivery = ref(null);
+const elementCardDeliveryServices = ref(null);
 
 const card = reactive({
     user: false,
     delivery: true,
     deliveryService: true,
-    payment: false,
+    payment: true,
+    deliveryServiceLoad: false,
 });
 
-const activeCardDelivery = (e) => {
+const scrollTo = async (elementRef) => {
+    await nextTick();
+
+    setTimeout(() => {
+        elementRef.value.scrollIntoView({ behavior: "smooth" });
+    }, 1200);
+};
+
+const getServiceByCPE = () => {
+    card.deliveryServiceLoad = true;
+
+    setTimeout(() => {
+        listaDelivers.value = [
+            {
+                name: "Correios PAC - Frete Grátis",
+                time: "4 a 4 dias",
+                amount: "Grátis",
+            },
+            {
+                name: "Jamef",
+                time: "2 dias",
+                amount: "R$ 17,00",
+            },
+            {
+                name: "Braspress",
+                time: "2 dias",
+                amount: "R$ 25,00",
+            },
+        ];
+
+        card.deliveryServiceLoad = false;
+    }, 2000);
+};
+
+const activeCardDelivery = async (e) => {
     card.delivery = e.error;
+
+    isMobile() && scrollTo(elementCardDelivery);
 };
 
 const activeCardDeliverService = (e) => {
     card.deliveryService = e.error;
+    getServiceByCPE();
+
+    isMobile() && scrollTo(elementCardDeliveryServices);
 };
 
 const activeCardPayment = (e) => {
     card.payment = e.error;
+    isMobile() && scrollTo(elementCardPayment);
 };
 </script>
 
 <style lang="scss">
 .cards {
     .block {
-        filter: grayscale(1) blur(2px);
+        filter: grayscale(1);
         pointer-events: none;
     }
 }

@@ -14,12 +14,8 @@
 </template>
 
 <script setup>
-import { defineProps, defineOptions } from "vue";
+import { defineProps } from "vue";
 import CardTitle from "./CardTitle.vue";
-
-defineOptions({
-    name: "card",
-});
 
 defineProps({
     edit: {

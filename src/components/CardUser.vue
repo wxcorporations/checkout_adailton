@@ -1,84 +1,100 @@
 <template>
-    <CardResume
-        :title="title"
-        label="card-user"
-        v-if="state.activeResume"
-        :items="dataResume"
-    />
-
-    <Card
-        v-else
-        :step="step"
-        :title="title"
-        :description="description"
-        id="checkout"
+    <transition
+        mode="out-in"
+        :duration="1000"
+        enter-active-class="animate__animated animate__fadeIn"
+        leave-active-class="animate__animated animate__fadeOut"
     >
-        <div class="input-field mb-3" :class="{ 'is-invalid': error.fullName }">
-            <label for="checkout-full-name" class="form-label"
-                >Nome completo</label
-            >
-            <input
-                type="text"
-                class="form-control"
-                id="checkout-full-name"
-                placeholder="Ex: Joao almeida"
-                v-model="state.fullName"
-                @blur="() => rule(isNameValid, 'fullName', 'fullName')"
-            />
-            <div class="notify-error form-text">{{ error.fullName }}</div>
-        </div>
+        <CardResume
+            :title="title"
+            label="card-user"
+            v-if="state.activeResume"
+            :items="dataResume"
+        />
 
-        <div class="input-field mb-3" :class="{ 'is-invalid': error.email }">
-            <label for="checkout-email" class="form-label">E-mail</label>
-            <input
-                type="text"
-                class="form-control"
-                id="checkout-email"
-                placeholder="name@example.com"
-                v-model="state.email"
-                @blur="() => rule(isEmailValid, 'email', 'email')"
-            />
-            <div class="notify-error form-text">{{ error.email }}</div>
-        </div>
-
-        <div class="input-field mb-3" :class="{ 'is-invalid': error.cpf }">
-            <label for="checkout-cpf" class="form-label">CPF</label>
-            <input
-                type="text"
-                class="form-control"
-                id="checkout-cpf"
-                placeholder="000.000.000-00"
-                v-model="state.cpf"
-                @blur="() => rule(isCpfValid, 'cpf', 'cpf')"
-                @input="maskCpf"
-            />
-            <div class="notify-error form-text">{{ error.cpf }}</div>
-        </div>
-
-        <div class="input-field mb-3" :class="{ 'is-invalid': error.phone }">
-            <label for="checkout-phone" class="form-label"
-                >Celular/Whatsapp</label
-            >
-            <input
-                type="text"
-                class="form-control"
-                id="checkout-phone"
-                placeholder="(11) 00000-0000"
-                v-model="state.phone"
-                @blur="rulePhone"
-                @input="maskPhone"
-            />
-            <div class="notify-error form-text">{{ error.phone }}</div>
-        </div>
-
-        <button
-            type="button"
-            class="mt-4 col-12 p-3 btn btn-primary"
-            @click="handleDataUser"
+        <Card
+            v-else
+            :step="step"
+            :title="title"
+            :description="description"
+            id="checkout"
         >
-            Continuar
-        </button>
-    </Card>
+            <div
+                class="input-field mb-3"
+                :class="{ 'is-invalid': error.fullName }"
+            >
+                <label for="checkout-full-name" class="form-label"
+                    >Nome completo</label
+                >
+                <input
+                    type="text"
+                    class="form-control"
+                    id="checkout-full-name"
+                    placeholder="Ex: Joao almeida"
+                    v-model="state.fullName"
+                    @blur="() => rule(isNameValid, 'fullName', 'fullName')"
+                />
+                <div class="notify-error form-text">{{ error.fullName }}</div>
+            </div>
+
+            <div
+                class="input-field mb-3"
+                :class="{ 'is-invalid': error.email }"
+            >
+                <label for="checkout-email" class="form-label">E-mail</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="checkout-email"
+                    placeholder="name@example.com"
+                    v-model="state.email"
+                    @blur="() => rule(isEmailValid, 'email', 'email')"
+                />
+                <div class="notify-error form-text">{{ error.email }}</div>
+            </div>
+
+            <div class="input-field mb-3" :class="{ 'is-invalid': error.cpf }">
+                <label for="checkout-cpf" class="form-label">CPF</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="checkout-cpf"
+                    placeholder="000.000.000-00"
+                    v-model="state.cpf"
+                    @blur="() => rule(isCpfValid, 'cpf', 'cpf')"
+                    @input="maskCpf"
+                />
+                <div class="notify-error form-text">{{ error.cpf }}</div>
+            </div>
+
+            <div
+                class="input-field mb-3"
+                :class="{ 'is-invalid': error.phone }"
+            >
+                <label for="checkout-phone" class="form-label"
+                    >Celular/Whatsapp</label
+                >
+                <input
+                    type="text"
+                    class="form-control"
+                    id="checkout-phone"
+                    placeholder="(11) 00000-0000"
+                    v-model="state.phone"
+                    @blur="rulePhone"
+                    @input="maskPhone"
+                />
+                <div class="notify-error form-text">{{ error.phone }}</div>
+            </div>
+
+            <button
+                type="button"
+                class="mt-4 col-12 p-3 btn btn-primary"
+                @click="handleDataUser"
+            >
+                Continuar
+            </button>
+        </Card>
+    </transition>
 </template>
 
 <script setup>

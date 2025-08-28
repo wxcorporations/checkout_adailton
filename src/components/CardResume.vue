@@ -28,12 +28,18 @@ import { defineProps } from "vue";
 import CardTitle from "./CardTitle.vue";
 
 defineProps({
-    title: "",
-    description: "",
+    title: {
+        default: "",
+    },
+    description: {
+        default: "",
+    },
     items: {
         default: () => [],
     },
-    label: "",
+    label: {
+        default: "",
+    },
 });
 </script>
 

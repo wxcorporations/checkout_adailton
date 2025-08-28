@@ -16,15 +16,11 @@
 </template>
 
 <script setup>
-import { defineProps, defineOptions } from "vue";
-
-defineOptions({
-    name: "card",
-});
+import { defineProps } from "vue";
 
 defineProps({
     active: {
-        default: () => {},
+        default: () => false,
     },
 });
 </script>

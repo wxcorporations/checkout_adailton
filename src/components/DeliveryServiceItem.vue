@@ -1,9 +1,5 @@
 <template>
-    <div
-        v-if="data"
-        :id="`produt-item-${id}`"
-        class="d-flex gap-3 produt-item item mb-3"
-    >
+    <div v-if="data" class="d-flex gap-3 produt-item item mb-3">
         <div class="produt-item__image p-2">
             <span v-if="data.qtd" class="badge"> {{ data.qtd }}</span>
             <img :src="data.url || ''" alt="product" width="70" height="70" />
