@@ -67,7 +67,7 @@
 </template>
 
 <script setup>
-import { reactive, computed, ref, nextTick, defineOptions } from "vue";
+import { reactive, computed, ref, nextTick } from "vue";
 
 // components
 // -----------------------------------------------------------
@@ -158,6 +158,7 @@ const activeCardPayment = (e) => {
     .block {
         filter: grayscale(1);
         pointer-events: none;
+        opacity: 0.2;
     }
 }
 </style>

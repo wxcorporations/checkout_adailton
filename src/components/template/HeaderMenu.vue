@@ -1,6 +1,8 @@
 <template>
     <header class="container-fluid">
-        <div class="container d-flex justify-content-between">
+        <div
+            class="container d-flex justify-content-between align-items-center"
+        >
             <img src="/logo.png" alt="" />
             <div class="">PAGAMENTO 100% SEGURO</div>
         </div>
